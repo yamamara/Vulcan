@@ -2,18 +2,17 @@
 
 import { useEffect, useRef } from "react";
 import { create, SimpleDrawingBoard } from "simple-drawing-board";
-import "./DrawingBoard.css";
 
-export default function DrawingBoard() {
+export default function DrawingBoard({ visible } : { visible : boolean }) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const sdb = useRef<SimpleDrawingBoard | null>(null);
   
   useEffect(() => {
-      if (canvasRef.current) {
-          sdb.current = create(canvasRef.current);
-          sdb.current.setLineSize(10);
-          sdb.current.setLineColor("black");
-      }
+    if (canvasRef.current) {
+      sdb.current = create(canvasRef.current);
+      sdb.current.setLineSize(10);
+      sdb.current.setLineColor("black");
+    }
   }, []);
 
   function setPen() {
@@ -34,7 +33,7 @@ export default function DrawingBoard() {
   }
   
   return (
-    <div id="drawing-board">
+    <div id="drawing-board" style={{ display: visible ? "block" : "none" }}>
       <button id="drawing-board-pen"
         onClick={setPen}
       >
