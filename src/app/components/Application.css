@@ -7,8 +7,10 @@
     margin: 0;
     padding: 2vh;
 
-    --ttsqueue-height: max(30vh, 200px);
+    --ttsqueue-height: max(20vh, 150px);
 }
+
+/* TTSQueue */
 
 #ttsqueue {
     width: 100vw;
@@ -21,19 +23,6 @@
     border-bottom: 5px solid #999;
 }
 
-#wselector {
-    width: 100vw;
-    height: calc(100vh - var(--ttsqueue-height));
-
-    position: absolute;
-    top: var(--ttsqueue-height);
-    left: 0px;
-
-    background-color: #fbf5dd;
-}
-
-/* TTSQueue */
-
 #ttsqueue-buttons {
     display: flex;
     width: min-content;
@@ -44,11 +33,11 @@
 
     padding: 20px;
     gap: 20px;
-    border: 1px solid red;
+    
 }
 
 #ttsqueue-buttons button {
-    width: calc(0.6 * var(--ttsqueue-height));
+    width: calc(0.8 * var(--ttsqueue-height));
     height: 100%;
     
     display: flex;
@@ -81,13 +70,11 @@
 }
 
 #ttsqueue-sentence {
-    width: calc(100vw - 1.4 * var(--ttsqueue-height));
+    width: calc(100vw - 2.1 * var(--ttsqueue-height));
     height: 100%;
 
     position: absolute;
     padding: 20px;
-
-    border: 1px solid red;
 
     overflow-x: scroll;
 }
@@ -99,8 +86,6 @@
     display: flex;
     gap: 15px;
     justify-content: left;
-
-    border: 1px solid red;
 }
 
 .ttsqueue-word {
@@ -125,12 +110,76 @@
 
 #ttsqueue-sentence-pictures {
     width: 100%;
-    border: 1px solid red;
-
+    
     height: 67%;
     padding: 10px;
 }
 
+/* WSelector */
+
+#wselector {
+    width: 100vw;
+    height: calc(100vh - var(--ttsqueue-height));
+
+    position: absolute;
+    top: var(--ttsqueue-height);
+    left: 0px;
+
+    background-color: #fbf5e0;
+}
+
+#wselector-sidebar {
+    width: calc(var(--ttsqueue-height) + 20px);
+    height: 100%;
+
+    position: absolute;
+    right: 0px;
+    top: 0px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: top;
+    
+    padding: 20px;
+    gap: 20px;
+
+    border-left: 5px solid #999;
+    background-color: #fff5ce;
+}
+
+#wselector-sidebar button {
+    width: calc(0.8 * var(--ttsqueue-height));
+    height: 100px;
+    
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    
+    padding: 8px 12px;
+    outline: 5px solid #aaa;
+    border-radius: 10px;
+    background-color: #ddd;
+    color: white;
+    cursor: pointer;
+    
+    svg {
+        display: block;
+        width: 48px;
+        height: 48px;
+    }
+
+    p {
+        font-size: 24px;
+        font-weight: bold;
+    }
+}
+
+#wselector-sidebar button:active {
+    background-color: #ccc;
+}
 
 #drawing-board {
     outline: 1px solid red;
