@@ -101,7 +101,7 @@ button:disabled {
 .ttsqueue-word {
     position: relative;
 
-    width: min-content;
+    width: max-content;
     height: 100%;
     padding: 15px;
     font-size: 30px;
@@ -183,6 +183,14 @@ button:disabled {
 
 .wselector-word:active {
     background: #ccc;
+}
+
+.wselector-category {
+    background: #99ccff;
+}
+
+.wselector-category:active {
+    background: #99ddff;
 }
 
 .wselector-word p {

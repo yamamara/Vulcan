@@ -30,7 +30,7 @@ export default function WordSelector({ rows, cols, options, editMode, drawMode, 
           return (
             <button
               key={idx}
-              className="wselector-word"
+              className={"wselector-word" + (options[idx]?.isCategory ? " wselector-category" : "")}
               onClick={() => selectHandler(idx)}
             >
               <p>{idx < options.length && !options[idx].empty ? options[idx].text : ""}</p>

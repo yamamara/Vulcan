@@ -26,20 +26,38 @@ export async function askPersistent() {
   if (!isPersistent) await navigator.storage.persist();
 }
 
+type WordOptions = {
+    empty?: boolean;
+    text?: string;
+    isCategory?: boolean;
+    useImage?: boolean;
+    emoji?: string;
+    imagePath?: string;
+};
+
 export default class Word {
   empty: boolean = false;
 
-  text: string;
+  text: string = "";
+  isCategory: boolean = false;
 
-  useImage: boolean = false; /* Simple words use emojis */
-  emoji: string = "🔹";
-  imagePath: string;
+  useImage: boolean = false;
+  emoji: string = "";
+  imagePath: string = "/";
 
-  constructor(empty: boolean, text : string, useImage: boolean, emoji: string, imagePath: string) {
-    this.empty = empty;
-    this.text = text;
-    this.useImage = useImage;
-    this.emoji = emoji;
-    this.imagePath = imagePath;
+  constructor({
+      text = "",
+      empty = false,
+      isCategory = false,
+      useImage = false,
+      emoji = "",
+      imagePath = "/"
+  }: WordOptions) {
+      this.text = text;
+      this.empty = empty;
+      this.isCategory = isCategory;
+      this.useImage = useImage;
+      this.emoji = emoji;
+      this.imagePath = imagePath;
   }
 }
