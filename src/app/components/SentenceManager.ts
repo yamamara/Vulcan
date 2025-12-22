@@ -3,6 +3,7 @@
 word selection, and sentence rendering. */
 
 import Word from "./Word";
+import {TTSSpeak} from "@/app/components/TTS";
 
 export default class SentenceManager {
   private setQueue: (queue: Word[]) => void;
@@ -93,6 +94,7 @@ export default class SentenceManager {
       if (!this.wordOptions[id].empty) {
         this.queue.push(this.wordOptions[id]);
         this.updateQueue();
+        TTSSpeak(this.wordOptions[id].text);
       }
     }
   }
