@@ -27,14 +27,19 @@ export async function askPersistent() {
 }
 
 export default class Word {
+  empty: boolean = false;
+
   text: string;
 
   useImage: boolean = false; /* Simple words use emojis */
   emoji: string = "🔹";
-  imagePath: string; /* added to assets/words/ */
+  imagePath: string;
 
-  constructor(text : string, imagePath: string) {
+  constructor(empty: boolean, text : string, useImage: boolean, emoji: string, imagePath: string) {
+    this.empty = empty;
     this.text = text;
+    this.useImage = useImage;
+    this.emoji = emoji;
     this.imagePath = imagePath;
   }
 }

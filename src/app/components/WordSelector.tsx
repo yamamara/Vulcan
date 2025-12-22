@@ -33,7 +33,7 @@ export default function WordSelector({ rows, cols, options, editMode, drawMode, 
               className="wselector-word"
               onClick={() => selectHandler(idx)}
             >
-              {idx < options.length ? options[idx].text : ""}
+              {idx < options.length && !options[idx].empty ? options[idx].text : ""}
             </button>
           );       
         })}
