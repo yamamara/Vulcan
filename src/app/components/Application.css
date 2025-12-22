@@ -10,6 +10,16 @@
     --ttsqueue-height: max(20vh, 150px);
 }
 
+/* General */
+
+button {
+    cursor: pointer;
+}
+
+button:disabled {
+    cursor: not-allowed;
+}
+
 /* TTSQueue */
 
 #ttsqueue {
@@ -126,15 +136,45 @@
     left: 0px;
 
     background-color: #fbf5e0;
+
+    display: flex;
+    flex-direction: row;
+}
+
+#wselector-options {
+    width: max-content;
+    height: 100%;
+
+    flex: 1 1 auto;
+    overflow: hidden;
+
+    display: grid;
+    gap: 0px;
+}
+
+.wselector-word {
+    width: 100%;
+    height: 100%;
+    padding: 15px;
+    font-size: 30px;
+    
+    border: 2px solid #aaa;
+    background: #eee;
+    border-radius: 0px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.wselector-word:active {
+    background: #ccc;
 }
 
 #wselector-sidebar {
     width: calc(var(--ttsqueue-height) + 20px);
     height: 100%;
-
-    position: absolute;
-    right: 0px;
-    top: 0px;
 
     display: flex;
     flex-direction: column;
@@ -181,41 +221,65 @@
     background-color: #ccc;
 }
 
-.wselector-word {
-    width: min-content;
+#wselector-edit {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    height: 40px !important;
+}
+
+
+#drawing-board {
+    position: absolute;
+    top: 0px;
+    left: 0px;
+
+    width: calc(100vw - var(--ttsqueue-height) - 20px);
     height: 100%;
-    padding: 15px;
-    font-size: 30px;
-    
-    border: 4px solid #aaa;
-    background: #eee;
+
+    z-index: 10;
+}
+
+#drawing-board-canvas {
+    width: 100%;
+    height: 100%;
+
+    background-color: white;
+
+    z-index: 15;
+}
+
+#drawing-board button {
+    position: absolute;
+    right: 20px;
+
+    width: 60px;
+    height: 60px;
+
+    border: none;
     border-radius: 10px;
 
+    background-color: #3366ff;
+
+    z-index: 20 !important;
+
     display: flex;
-    flex-direction: column;
     align-items: center;
     justify-content: center;
 }
 
-
-
-
-
-#drawing-board {
-    outline: 1px solid red;
+#drawing-board button:active {
+    background-color: #3399ff;
 }
 
-#drawing-board button {
-    outline: 1px solid red;
-    width: 60px;
-    height: 60px;
+#drawing-board-pen {
+    top: 20px;
 }
 
-#drawing-board button svg {
-    
+#drawing-board-eraser {
+    top: 90px;
 }
 
-#drawing-board-canvas {
-    outline: 1px solid red;
-    background-color: white;
+#drawing-board-clear {
+    top: 160px;
 }

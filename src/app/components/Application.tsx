@@ -2,30 +2,29 @@
 
 import { useRef, useEffect, useState, useCallback } from "react";
 
-import Word from "./Word";
+import Word, { askPersistent } from "./Word";
 import SentenceManager from "./SentenceManager";
 
 import TTSQueue from "./TTSQueue";
 import WordSelector from "./WordSelector";
-import DrawingBoard from "./DrawingBoard";
 
 import "./Application.css";
 
 export function Application() {
   const [queue, setQueue] = useState<Word[]>([]);
   const [wordOptions, setWordOptions] = useState<Word[]>([]);
-  const [backEnabled, setBackEnabled] = useState<boolean>(false);
   const [inEditMode, setEditMode] = useState<boolean>(false);
-  const [dboardVisible, setDboardVisible] = useState<boolean>(false);
+  const [inDrawMode, setDrawMode] = useState<boolean>(false);
   const smanager = useRef<SentenceManager | null>(null);
 
   useEffect(() => {
+    askPersistent();
+    
     smanager.current = new SentenceManager(
       setQueue,
       setWordOptions,
-      setBackEnabled,
       setEditMode,
-      setDboardVisible,
+      setDrawMode,
     );
   }, []);
 
@@ -41,21 +40,31 @@ export function Application() {
     smanager.current?.select(idx);
   }, []);
 
+  const handleEditToggle = useCallback(() => {
+    smanager.current?.toggleEdit();
+  }, []);
+
+  const handleDrawToggle = useCallback(() => {
+    smanager.current?.toggleDraw();
+  }, []);
+
   return (
     <div id="application">
       <TTSQueue
         queue={queue}
+        drawHandler={handleDrawToggle}
+        drawMode={inDrawMode}
       />
       <WordSelector
+        rows={5}
+        cols={8}
         options={wordOptions}
-        backEnabled={backEnabled}
         editMode={inEditMode}
+        drawMode={inDrawMode}
         deleteHandler={handleBackspace}
         clearHandler={handleClear}
         selectHandler={handleSelect}
-      />
-      <DrawingBoard
-        visible={dboardVisible}
+        editHandler={handleEditToggle}
       />
     </div>
   )
