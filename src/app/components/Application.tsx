@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useEffect, useState } from "react";
+import { useRef, useEffect, useState, useCallback } from "react";
 
 import Word from "./Word";
 import SentenceManager from "./SentenceManager";
@@ -15,6 +15,7 @@ export function Application() {
   const [queue, setQueue] = useState<Word[]>([]);
   const [wordOptions, setWordOptions] = useState<Word[]>([]);
   const [backEnabled, setBackEnabled] = useState<boolean>(false);
+  const [inEditMode, setEditMode] = useState<boolean>(false);
   const [dboardVisible, setDboardVisible] = useState<boolean>(false);
   const smanager = useRef<SentenceManager | null>(null);
 
@@ -23,8 +24,21 @@ export function Application() {
       setQueue,
       setWordOptions,
       setBackEnabled,
-      setDboardVisible
+      setEditMode,
+      setDboardVisible,
     );
+  }, []);
+
+  const handleBackspace = useCallback(() => {
+    smanager.current?.backspaceQueue();
+  }, []);
+
+  const handleClear = useCallback(() => {
+    smanager.current?.clearQueue();
+  }, []);
+
+  const handleSelect = useCallback((idx : number) => {
+    smanager.current?.select(idx);
   }, []);
 
   return (
@@ -35,6 +49,10 @@ export function Application() {
       <WordSelector
         options={wordOptions}
         backEnabled={backEnabled}
+        editMode={inEditMode}
+        deleteHandler={handleBackspace}
+        clearHandler={handleClear}
+        selectHandler={handleSelect}
       />
       <DrawingBoard
         visible={dboardVisible}
