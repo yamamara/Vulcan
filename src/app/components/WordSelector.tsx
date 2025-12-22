@@ -33,7 +33,15 @@ export default function WordSelector({ rows, cols, options, editMode, drawMode, 
               className="wselector-word"
               onClick={() => selectHandler(idx)}
             >
-              {idx < options.length && !options[idx].empty ? options[idx].text : ""}
+              <p>{idx < options.length && !options[idx].empty ? options[idx].text : ""}</p>
+              <span className="wselector-icon">
+                {
+                  options[idx]?.useImage ?
+                  <img></img>
+                  :
+                  <p>{options[idx]?.emoji}</p>
+                }
+              </span>
             </button>
           );       
         })}

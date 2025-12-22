@@ -99,6 +99,8 @@ button:disabled {
 }
 
 .ttsqueue-word {
+    position: relative;
+
     width: min-content;
     height: 100%;
     padding: 15px;
@@ -116,6 +118,17 @@ button:disabled {
 
 .ttsqueue-word:active {
     background: #ddd;
+}
+
+.ttsqueue-icon {
+    position: absolute;
+    width: 100%;
+    left: 0px;
+    top: 40px;
+}
+
+.ttsqueue-icon p {
+    font-size: 50px;
 }
 
 #ttsqueue-sentence-pictures {
@@ -170,6 +183,15 @@ button:disabled {
 
 .wselector-word:active {
     background: #ccc;
+}
+
+.wselector-word p {
+    margin-top: 0px;
+}
+
+.wselector-icon p {
+    font-size: 35px;
+    margin-top: 0px;
 }
 
 #wselector-sidebar {

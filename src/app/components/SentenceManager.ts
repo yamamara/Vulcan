@@ -39,8 +39,8 @@ export default class SentenceManager {
   private debug2() {
     this.wordOptions = [
       new Word(false, "test", false, "", "/"),
-      new Word(false, "happy", false, "", "/"),
-      new Word(false, "sad", false, "", "/"),
+      new Word(false, "happy", false, "☺️", "/"),
+      new Word(false, "sad", false, "☹️", "/"),
       new Word(false, "digger", false, "", "/"),
       new Word(false, "I", false, "", "/"),
       new Word(false, "am", false, "", "/"),

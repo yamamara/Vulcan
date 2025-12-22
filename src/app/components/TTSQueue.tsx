@@ -20,6 +20,14 @@ export default function TTSQueue({queue, drawHandler, drawMode} : {queue : Word[
             queue.map((w, index) => (
               <button key={index} className="ttsqueue-word" onClick={() => { TTSSpeak(w.text) }}>
                 {w.text}
+                <span className="ttsqueue-icon">
+                  {
+                    w?.useImage ?
+                    <img></img>
+                    :
+                    <p>{w?.emoji}</p>
+                  }
+                </span>
               </button>
             ))
           }
