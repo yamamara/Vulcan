@@ -65,6 +65,9 @@ const BASE_DICT: Record<number, Record<number, Word>> = {
     4: new Word({ text: "things", emoji: "📦", isCategory: true }),
     5: new Word({ text: "places", emoji: "🏠", isCategory: true }),
 
+    6: new Word({ text: "?", emoji: "" }),
+    7: new Word({ text: "!", emoji: "" }),
+
     /* Core pronouns & verbs */
     8: new Word({ text: "I", emoji: "🧍" }),
     9: new Word({ text: "you", emoji: "👉" }),
