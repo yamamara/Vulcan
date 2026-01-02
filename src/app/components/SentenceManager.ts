@@ -2,10 +2,10 @@
 /* The heart of the application. Responsible for categorization logic,
 word selection, and sentence rendering. */
 
-import BASE_DICT from "./BaseDict";
+import BASE_DICT, { databaseReady, saveWordToDatabase, loadDictFromDatabase } from "./BaseDict";
 import Word from "./Word";
 // @ts-ignore
-import {TTSSpeak} from "@/app/components/TTS"; 
+import {TTSSpeak} from "@/app/components/TTS";
 
 export default class SentenceManager {
   private setQueue: (queue: Word[]) => void;
@@ -28,15 +28,16 @@ export default class SentenceManager {
 
   private wordDict : Record<number, Record<number, Word>> = {};
   private selectedCategory = 40;
+  private isReady: boolean = false;
 
   constructor(
-    setQueue: (queue: Word[]) => void, 
-    setWordOptions: (wordOptions: Word[]) => void, 
-    setEditMode: (inEditMode: boolean) => void,
-    setEditTool: (usingEdingTool: boolean) => void,
-    setHighlightedWord: (highlightedWord: number) => void,
-    setEditMenuVisibility: (editMenuVisible: boolean) => void,
-    setDrawMode: (dboardVisible: boolean) => void,
+      setQueue: (queue: Word[]) => void,
+      setWordOptions: (wordOptions: Word[]) => void,
+      setEditMode: (inEditMode: boolean) => void,
+      setEditTool: (usingEdingTool: boolean) => void,
+      setHighlightedWord: (highlightedWord: number) => void,
+      setEditMenuVisibility: (editMenuVisible: boolean) => void,
+      setDrawMode: (dboardVisible: boolean) => void,
   ) {
     this.setQueue = setQueue;
     this.setWordOptions = setWordOptions;
@@ -54,9 +55,25 @@ export default class SentenceManager {
     this.setEditMenuVisibility(this.editMenuVisible);
     this.setDrawMode(this.inDrawMode);
 
-    this.wordDict = BASE_DICT; /* TODO IMPORT FROM STORAGE */
-    this.selectedCategory = 40;
-    this.updateWordOptions();
+    // Load dictionary from database
+    this.initializeDatabase();
+  }
+
+  private async initializeDatabase() {
+    try {
+      // Wait for database to be ready
+      this.wordDict = await databaseReady;
+      this.isReady = true;
+      this.selectedCategory = 40;
+      this.updateWordOptions();
+    } catch (error) {
+      console.error("Error initializing database:", error);
+      // Fallback to BASE_DICT
+      this.wordDict = BASE_DICT;
+      this.isReady = true;
+      this.selectedCategory = 40;
+      this.updateWordOptions();
+    }
   }
 
   updateQueue() {
@@ -69,6 +86,8 @@ export default class SentenceManager {
   }
 
   updateWordOptions() {
+    if (!this.isReady) return;
+
     let newWordOptions = [];
     for (let i = 0; i < 40; i++) {
       newWordOptions.push(this.wordDict[this.selectedCategory][i]);
@@ -77,6 +96,7 @@ export default class SentenceManager {
     if (this.selectedCategory != 40) {
       newWordOptions[0] = new Word({text: "Back", isCategory: true, emoji: "⬅️"});
     }
+
     this.wordOptions = newWordOptions;
     this.setWordOptions(this.wordOptions);
   }
@@ -102,6 +122,11 @@ export default class SentenceManager {
           let temp : Word = this.wordDict[this.selectedCategory][this.highlightedWord];
           this.wordDict[this.selectedCategory][this.highlightedWord] = this.wordDict[this.selectedCategory][id];
           this.wordDict[this.selectedCategory][id] = temp;
+
+          // Save both swapped words to database
+          saveWordToDatabase(this.selectedCategory, this.highlightedWord, this.wordDict[this.selectedCategory][this.highlightedWord]);
+          saveWordToDatabase(this.selectedCategory, id, this.wordDict[this.selectedCategory][id]);
+
           this.highlightedWord = 40;
         }
         this.updateWordOptions();
@@ -144,6 +169,10 @@ export default class SentenceManager {
 
   saveEdit(newWord: Word) {
     this.wordDict[this.selectedCategory][this.highlightedWord] = newWord;
+
+    // Save to database
+    saveWordToDatabase(this.selectedCategory, this.highlightedWord, newWord);
+
     this.updateWordOptions();
     this.cancelEdit();
   }
@@ -158,5 +187,15 @@ export default class SentenceManager {
   toggleDraw() {
     this.inDrawMode = !this.inDrawMode;
     this.setDrawMode(this.inDrawMode);
+  }
+
+  // Method to manually reload from database if needed
+  async reloadFromDatabase() {
+    try {
+      this.wordDict = await loadDictFromDatabase();
+      this.updateWordOptions();
+    } catch (error) {
+      console.error("Error reloading from database:", error);
+    }
   }
 }

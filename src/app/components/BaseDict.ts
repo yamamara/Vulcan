@@ -1,61 +1,15 @@
 import Word from "./Word";
+import {database, type WordData} from "@/app/components/Database";
 
 export function buildEmptyCategory() {
-  return {
-    0: new Word({empty: true}),
-    1: new Word({empty: true}),
-    2: new Word({empty: true}),
-    3: new Word({empty: true}),
-    4: new Word({empty: true}),
-    5: new Word({empty: true}),
-    6: new Word({empty: true}),
-    7: new Word({empty: true}),
-    8: new Word({empty: true}),
-    9: new Word({empty: true}),
-    10: new Word({empty: true}),
-    11: new Word({empty: true}),
-    12: new Word({empty: true}),
-    13: new Word({empty: true}),
-    14: new Word({empty: true}),
-    15: new Word({empty: true}),
-    16: new Word({empty: true}),
-    17: new Word({empty: true}),
-    18: new Word({empty: true}),
-    19: new Word({empty: true}),
-    20: new Word({empty: true}),
-    21: new Word({empty: true}),
-    22: new Word({empty: true}),
-    23: new Word({empty: true}),
-    24: new Word({empty: true}),
-    25: new Word({empty: true}),
-    26: new Word({empty: true}),
-    27: new Word({empty: true}),
-    28: new Word({empty: true}),
-    29: new Word({empty: true}),
-    30: new Word({empty: true}),
-    31: new Word({empty: true}),
-    32: new Word({empty: true}),
-    33: new Word({empty: true}),
-    34: new Word({empty: true}),
-    35: new Word({empty: true}),
-    36: new Word({empty: true}),
-    37: new Word({empty: true}),
-    38: new Word({empty: true}),
-    39: new Word({empty: true}),
-  };
+  const category: Record<number, Word> = {};
+  for (let i = 0; i < 40; i++) {
+    category[i] = new Word({empty: true});
+  }
+  return category;
 }
 
-/*
-Word attributes
-
-  empty: boolean = false;
-
-  text: string = "";
-  isCategory: boolean = false;
-
-  emoji: string = "";
-*/
-const BASE_DICT: Record<number, Record<number, Word>> = {
+const DEFAULT_DICT: Record<number, Record<number, Word>> = {
   40: {
     /* Categories at top */
     0: new Word({ text: "people", emoji: "🧑‍🤝‍🧑", isCategory: true }),
@@ -111,7 +65,6 @@ const BASE_DICT: Record<number, Record<number, Word>> = {
     6: new Word({ text: "me", emoji: "🙋" }),
     7: new Word({ text: "you", emoji: "👉" }),
     8: new Word({ text: "they", emoji: "👥" }),
-    9: new Word({ text: "back", emoji: "⬅️" })
   },
 
   1: {
@@ -124,7 +77,6 @@ const BASE_DICT: Record<number, Record<number, Word>> = {
     6: new Word({ text: "listen", emoji: "👂" }),
     7: new Word({ text: "give", emoji: "🎁" }),
     8: new Word({ text: "take", emoji: "✋" }),
-    9: new Word({ text: "back", emoji: "⬅️" })
   },
 
   2: {
@@ -137,7 +89,6 @@ const BASE_DICT: Record<number, Record<number, Word>> = {
     6: new Word({ text: "snack", emoji: "🍪" }),
     7: new Word({ text: "breakfast", emoji: "🍳" }),
     8: new Word({ text: "lunch", emoji: "🥪" }),
-    9: new Word({ text: "back", emoji: "⬅️" })
   },
 
   3: {
@@ -150,21 +101,125 @@ const BASE_DICT: Record<number, Record<number, Word>> = {
     6: new Word({ text: "hurt", emoji: "🤕" }),
     7: new Word({ text: "excited", emoji: "🤩" }),
     8: new Word({ text: "calm", emoji: "😌" }),
-    9: new Word({ text: "back", emoji: "⬅️" })
   }
 };
 
-
+// Fill in empty slots for default dict
 for (let i = 0; i <= 40; i++) {
-  if (i in BASE_DICT) {
-    for (let j = 0; j <= 39; j++) {
-      if (!(j in BASE_DICT[i])) {
-        BASE_DICT[i][j] = new Word({empty: true});
+  if (i in DEFAULT_DICT) {
+    for (let j = 0; j < 40; j++) {
+      if (!(j in DEFAULT_DICT[i])) {
+        DEFAULT_DICT[i][j] = new Word({empty: true});
       }
     }
   } else {
-    BASE_DICT[i] = buildEmptyCategory();
+    DEFAULT_DICT[i] = buildEmptyCategory();
   }
 }
 
+// Function to save a word to the database
+export async function saveWordToDatabase(category: number, position: number, word: Word): Promise<void> {
+  try {
+    const wordData: WordData = {
+      category,
+      position,
+      text: word.text,
+      emoji: word.emoji,
+      isCategory: word.isCategory,
+      empty: word.empty,
+      useImage: word.useImage,
+      imageData: word.imageData
+    };
+
+    await database.words.put(wordData);
+  } catch (error) {
+    console.error("Error saving word to database:", error);
+  }
+}
+
+// Function to save entire dictionary to database
+export async function saveDictToDatabase(dict: Record<number, Record<number, Word>>): Promise<void> {
+  try {
+    const wordsToSave: WordData[] = [];
+
+    for (let category = 0; category <= 40; category++) {
+      for (let position = 0; position < 40; position++) {
+        if (dict[category] && dict[category][position]) {
+          const word = dict[category][position];
+          wordsToSave.push({
+            category,
+            position,
+            text: word.text,
+            emoji: word.emoji,
+            isCategory: word.isCategory,
+            empty: word.empty,
+            useImage: word.useImage,
+            imageData: word.imageData
+          });
+        }
+      }
+    }
+
+    await database.words.bulkPut(wordsToSave);
+    console.log("Dictionary saved to database");
+  } catch (error) {
+    console.error("Error saving dictionary to database:", error);
+  }
+}
+
+// Function to load dictionary from database
+export async function loadDictFromDatabase(): Promise<Record<number, Record<number, Word>>> {
+  try {
+    const allWords = await database.words.toArray();
+
+    if (allWords.length === 0) {
+      // No data in database, save default and return it
+      console.log("No data in database, initializing with defaults");
+      await saveDictToDatabase(DEFAULT_DICT);
+      return DEFAULT_DICT;
+    }
+
+    // Start with a fresh dictionary structure
+    const loadedDict: Record<number, Record<number, Word>> = {};
+
+    // Initialize all categories with empty words
+    for (let i = 0; i <= 40; i++) {
+      loadedDict[i] = buildEmptyCategory();
+    }
+
+    // Populate with data from database
+    for (const wordData of allWords) {
+      const word = new Word({
+        text: wordData.text,
+        emoji: wordData.emoji,
+        isCategory: wordData.isCategory,
+        empty: wordData.empty,
+        useImage: wordData.useImage,
+        imageData: wordData.imageData
+      });
+
+      loadedDict[wordData.category][wordData.position] = word;
+    }
+
+    console.log("Dictionary loaded from database");
+    return loadedDict;
+  } catch (error) {
+    console.error("Error loading from database:", error);
+    return DEFAULT_DICT;
+  }
+}
+
+// Initialize with default dict synchronously
+let BASE_DICT: Record<number, Record<number, Word>> = DEFAULT_DICT;
+
+// Export a promise that resolves when the database is loaded
+export const databaseReady = loadDictFromDatabase().then(dict => {
+  BASE_DICT = dict;
+  return dict;
+}).catch(err => {
+  console.error("Failed to load dictionary from database:", err);
+  return DEFAULT_DICT;
+});
+
+export { DEFAULT_DICT };
 export default BASE_DICT;
