@@ -2,7 +2,7 @@
 /* The heart of the application. Responsible for categorization logic,
 word selection, and sentence rendering. */
 
-import BASE_DICT, { databaseReady, saveWordToDatabase, loadDictFromDatabase } from "./BaseDict"
+import BASE_DICT, { databaseReady, saveWordToDatabase, loadDictFromDatabase, saveDictToDatabase } from "./BaseDict"
 import Word from "./Word"
 import { TTSSpeak } from "./TTS"
 
@@ -13,6 +13,7 @@ export default class SentenceManager {
   private setEditTool: (usingEditTool: boolean) => void
   private setHighlightedWord: (highlightedWord: number) => void
   private setEditMenuVisibility: (editMenuVisible: boolean) => void
+  private setTransferMenuVisibility: (transferMenuVisible: boolean) => void
   private setDrawMode: (inDrawMode: boolean) => void
   private setGridRows: (rows: number) => void
   private setGridCols: (cols: number) => void
@@ -24,6 +25,7 @@ export default class SentenceManager {
   private usingEditTool = true
   private highlightedWord = 40
   private editMenuVisible = false
+  private transferMenuVisible = false
 
   private inDrawMode = false
 
@@ -41,6 +43,7 @@ export default class SentenceManager {
       setEditTool: (usingEdingTool: boolean) => void,
       setHighlightedWord: (highlightedWord: number) => void,
       setEditMenuVisibility: (editMenuVisible: boolean) => void,
+      setTransferMenuVisibility: (editMenuVisible: boolean) => void,
       setDrawMode: (dboardVisible: boolean) => void,
       setGridRows: (rows: number) => void,
       setGridCols: (cols: number) => void,
@@ -51,6 +54,7 @@ export default class SentenceManager {
     this.setEditTool = setEditTool
     this.setHighlightedWord = setHighlightedWord
     this.setEditMenuVisibility = setEditMenuVisibility
+    this.setTransferMenuVisibility = setTransferMenuVisibility
     this.setDrawMode = setDrawMode
     this.setGridRows = setGridRows
     this.setGridCols = setGridCols
@@ -61,6 +65,7 @@ export default class SentenceManager {
     this.setEditTool(this.usingEditTool)
     this.setHighlightedWord(this.highlightedWord)
     this.setEditMenuVisibility(this.editMenuVisible)
+    this.setTransferMenuVisibility(this.transferMenuVisible);
     this.setDrawMode(this.inDrawMode)
     this.setGridRows(this.gridRows)
     this.setGridCols(this.gridCols)
@@ -199,6 +204,16 @@ export default class SentenceManager {
   toggleDraw() {
     this.inDrawMode = !this.inDrawMode
     this.setDrawMode(this.inDrawMode)
+  }
+  
+  getDict() {
+    return this.wordDict;
+  }
+
+  setDict(wordDict : Record<number, Record<number, Word>>) {
+    this.wordDict = wordDict;
+    saveDictToDatabase(this.wordDict);
+    this.updateWordOptions();
   }
 
   // Method to manually reload from database if needed

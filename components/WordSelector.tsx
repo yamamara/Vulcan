@@ -21,6 +21,7 @@ export default function WordSelector({
                                        toggleModeHandler,
                                        setToolHandler,
                                        addCellHandler,
+                                       transferWordsHandler,
                                      }: {
   rows: number
   cols: number
@@ -35,6 +36,7 @@ export default function WordSelector({
   toggleModeHandler: () => void
   setToolHandler: (editTool: boolean) => void
   addCellHandler: () => void
+  transferWordsHandler: () => void
 }) {
   const [draggedIndex, setDraggedIndex] = useState<number | null>(null)
   const [dragOverIndex, setDragOverIndex] = useState<number | null>(null)
@@ -218,6 +220,20 @@ export default function WordSelector({
                 >
                   <Plus className="w-6 h-6 sm:w-8 sm:h-8 md:w-10 md:h-10 text-white" strokeWidth={2.5} />
                   <p className="text-sm sm:text-lg md:text-xl font-bold text-white">Add Cell</p>
+                </button>
+
+                <button
+                    onClick={transferWordsHandler}
+                    className="flex-1 md:w-full h-[80px] sm:h-[100px] md:h-[120px] flex flex-col items-center justify-center gap-1 sm:gap-2
+                bg-gradient-to-br from-emerald-500 to-emerald-600 hover:from-emerald-600 hover:to-emerald-700
+                rounded-xl md:rounded-2xl shadow-lg hover:shadow-xl transition-all duration-150
+                border-2 border-emerald-400 active:scale-95
+                focus-visible:ring-4 focus-visible:ring-emerald-400 focus-visible:outline-none"
+                    aria-label="Transfer Words"
+                >
+                  {/* TODO CHANGE THE ICON & STYLING ON THIS */}
+                  <Plus className="w-6 h-6 sm:w-8 sm:h-8 md:w-10 md:h-10 text-white" strokeWidth={2.5} />
+                  <p className="text-sm sm:text-lg md:text-xl font-bold text-white">Transfer</p>
                 </button>
               </>
           ) : (

@@ -9,6 +9,7 @@ import SentenceManager from "@/lib/SentenceManager"
 import TTSQueue from "@/components/TTSQueue"
 import WordSelector from "@/components/WordSelector"
 import WordEditMenu from "@/components/WordEditMenu"
+import TransferWordsMenu from "@/components/TransferWordsMenu"
 
 export default function Application() {
   const [queue, setQueue] = useState<Word[]>([])
@@ -17,6 +18,7 @@ export default function Application() {
   const [usingEditTool, setEditTool] = useState<boolean>(false)
   const [inDrawMode, setDrawMode] = useState<boolean>(false)
   const [editMenuVisible, setEditMenuVisibility] = useState<boolean>(false)
+  const [transferMenuVisible, setTransferMenuVisibility] = useState<boolean>(false)
   const [highlightedWord, setHighlightedWord] = useState<number>(-1)
   const [gridRows, setGridRows] = useState<number>(5)
   const [gridCols, setGridCols] = useState<number>(4)
@@ -33,6 +35,7 @@ export default function Application() {
         setEditTool,
         setHighlightedWord,
         setEditMenuVisibility,
+        setTransferMenuVisibility,
         setDrawMode,
         setGridRows,
         setGridCols,
@@ -41,7 +44,7 @@ export default function Application() {
 
   useEffect(() => {
     const updateColumns = () => {
-      if (window.innerWidth >= 1280) {
+      if (window.innerWidth >= 1400) {
         // xl and above
         smanager.current?.setColumns(8)
       } else if (window.innerWidth >= 1024) {
@@ -97,6 +100,19 @@ export default function Application() {
     smanager.current?.addNewCell()
   }, [])
 
+  const handleTransferWords = useCallback(() => {
+    setTransferMenuVisibility(true);
+  }, [])
+
+  const handleTransferCancel = useCallback(() => {
+    setTransferMenuVisibility(false);
+  }, [])
+
+
+  const handleSetDict = useCallback((dict : Record<number, Record<number, Word>>) => {
+    smanager.current?.setDict(dict);
+  }, []);
+
   return (
       <main className="w-screen h-screen fixed inset-0 m-0 p-0 bg-gradient-to-br from-slate-50 to-slate-100">
         <TTSQueue queue={queue} drawHandler={handleDrawToggle} drawMode={inDrawMode} />
@@ -114,12 +130,19 @@ export default function Application() {
             toggleModeHandler={handleToggleMode}
             setToolHandler={handleSetTool}
             addCellHandler={handleAddCell}
+            transferWordsHandler={handleTransferWords}
         />
         <WordEditMenu
             visible={editMenuVisible}
             word={smanager.current?.getHighlightedWord()}
             saveHandler={handleEditSave}
             cancelHandler={handleEditCancel}
+        />
+        <TransferWordsMenu
+            visible={transferMenuVisible}
+            dict={smanager.current?.getDict()}
+            setDict={handleSetDict}
+            cancelHandler={handleTransferCancel}
         />
       </main>
   )
