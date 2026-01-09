@@ -11,16 +11,16 @@ export function buildEmptyCategory() {
 
 const DEFAULT_DICT: Record<number, Record<number, Word>> = {
   99: {
-    /* Categories at top */
     0: new Word({ text: "people", emoji: "🧑‍🤝‍🧑", isCategory: true }),
     1: new Word({ text: "actions", emoji: "🏃", isCategory: true }),
-    2: new Word({ text: "food", emoji: "🍎", isCategory: true }),
+    2: new Word({ text: "food & drink", emoji: "🍎", isCategory: true }),
     3: new Word({ text: "feelings", emoji: "🙂", isCategory: true }),
-    4: new Word({ text: "things", emoji: "📦", isCategory: true }),
-    5: new Word({ text: "places", emoji: "🏠", isCategory: true }),
+    4: new Word({ text: "places", emoji: "🏠", isCategory: true }),
+    5: new Word({ text: "questions", emoji: "❓", isCategory: true }),
 
-    6: new Word({ text: "?", emoji: "" }),
-    7: new Word({ text: "!", emoji: "" }),
+    /* Quick punctuation / utilities */
+    6: new Word({ text: "?", emoji: "❓" }),
+    7: new Word({ text: "!", emoji: "❗" }),
 
     /* Core pronouns & verbs */
     8: new Word({ text: "I", emoji: "🧍" }),
@@ -31,30 +31,29 @@ const DEFAULT_DICT: Record<number, Record<number, Word>> = {
     13: new Word({ text: "go", emoji: "➡️" }),
     14: new Word({ text: "stop", emoji: "🛑" }),
     15: new Word({ text: "help", emoji: "🆘" }),
-    16: new Word({ text: "more", emoji: "➕" }),
-    17: new Word({ text: "all done", emoji: "✅" }),
 
-    /* Yes / No / questions */
-    18: new Word({ text: "yes", emoji: "👍" }),
-    19: new Word({ text: "no", emoji: "👎" }),
-    20: new Word({ text: "what", emoji: "❓" }),
-    21: new Word({ text: "where", emoji: "📍" }),
-    22: new Word({ text: "when", emoji: "⏰" }),
-    23: new Word({ text: "why", emoji: "🤔" }),
+    /* Yes / No / Common questions */
+    16: new Word({ text: "yes", emoji: "👍" }),
+    17: new Word({ text: "no", emoji: "👎" }),
+    18: new Word({ text: "what", emoji: "❓" }),
+    19: new Word({ text: "where", emoji: "📍" }),
+    20: new Word({ text: "when", emoji: "⏰" }),
+    21: new Word({ text: "why", emoji: "🤔" }),
 
-    /* Descriptors */
-    24: new Word({ text: "big", emoji: "🐘" }),
-    25: new Word({ text: "small", emoji: "🐭" }),
-    26: new Word({ text: "good", emoji: "😊" }),
-    27: new Word({ text: "bad", emoji: "😞" }),
+    /* Descriptors / emotions */
+    22: new Word({ text: "happy", emoji: "😊" }),
+    23: new Word({ text: "sad", emoji: "😢" }),
+    24: new Word({ text: "angry", emoji: "😠" }),
+    25: new Word({ text: "tired", emoji: "😴" }),
 
-    /* Utilities (bottom) */
-    28: new Word({ text: "back", emoji: "⬅️" }),
-    29: new Word({ text: "again", emoji: "🔁" }),
-    30: new Word({ text: "please", emoji: "🙏" }),
-    31: new Word({ text: "thank you", emoji: "💙" }),
+    /* Utilities */
+    26: new Word({ text: "back", emoji: "⬅️" }),
+    27: new Word({ text: "again", emoji: "🔁" }),
+    28: new Word({ text: "please", emoji: "🙏" }),
+    29: new Word({ text: "thank you", emoji: "💙" }),
   },
 
+  /** People */
   0: {
     0: new Word({ empty: true }),
     1: new Word({ text: "mom", emoji: "👩" }),
@@ -67,6 +66,7 @@ const DEFAULT_DICT: Record<number, Record<number, Word>> = {
     8: new Word({ text: "they", emoji: "👥" }),
   },
 
+  /** Actions / Verbs */
   1: {
     0: new Word({ empty: true }),
     1: new Word({ text: "eat", emoji: "🍽️" }),
@@ -79,6 +79,7 @@ const DEFAULT_DICT: Record<number, Record<number, Word>> = {
     8: new Word({ text: "take", emoji: "✋" }),
   },
 
+  /** Food & Drink */
   2: {
     0: new Word({ empty: true }),
     1: new Word({ text: "water", emoji: "💧" }),
@@ -91,6 +92,7 @@ const DEFAULT_DICT: Record<number, Record<number, Word>> = {
     8: new Word({ text: "lunch", emoji: "🥪" }),
   },
 
+  /** Feelings */
   3: {
     0: new Word({ empty: true }),
     1: new Word({ text: "happy", emoji: "😊" }),
@@ -101,7 +103,30 @@ const DEFAULT_DICT: Record<number, Record<number, Word>> = {
     6: new Word({ text: "hurt", emoji: "🤕" }),
     7: new Word({ text: "excited", emoji: "🤩" }),
     8: new Word({ text: "calm", emoji: "😌" }),
-  }
+  },
+
+  /** Places */
+  4: {
+    0: new Word({ empty: true }),
+    1: new Word({ text: "home", emoji: "🏠" }),
+    2: new Word({ text: "school", emoji: "🏫" }),
+    3: new Word({ text: "park", emoji: "🏞️" }),
+    4: new Word({ text: "store", emoji: "🏬" }),
+    5: new Word({ text: "hospital", emoji: "🏥" }),
+    6: new Word({ text: "bathroom", emoji: "🚻" }),
+    7: new Word({ text: "bedroom", emoji: "🛏️" }),
+  },
+
+  /** Questions / Misc */
+  5: {
+    0: new Word({ empty: true }),
+    1: new Word({ text: "what", emoji: "❓" }),
+    2: new Word({ text: "where", emoji: "📍" }),
+    3: new Word({ text: "when", emoji: "⏰" }),
+    4: new Word({ text: "why", emoji: "🤔" }),
+    5: new Word({ text: "how", emoji: "❔" }),
+    6: new Word({ text: "which", emoji: "❕" }),
+  },
 };
 
 // Fill in empty slots for default dict
