@@ -125,6 +125,15 @@ export default class SentenceManager {
     this.setQueue(this.queue)
   }
 
+  addTypedWord(text: string) {
+    if (!text.trim()) return
+
+    const word = new Word({ text: text.trim() })
+    this.queue.push(word)
+    TTSSpeak(word.text)
+    this.updateQueue()
+  }
+
   select(id: number) {
     if (this.inEditMode) {
       if (this.usingEditTool) {

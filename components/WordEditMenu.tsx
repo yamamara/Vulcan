@@ -219,10 +219,9 @@ export default function WordEditMenu({
               font-bold text-lg shadow-lg hover:shadow-xl
               active:scale-95 transition-all duration-150
               focus-visible:ring-4 focus-visible:outline-none
-              ${
-                confirmDelete
-                  ? "bg-gradient-to-br from-red-600 to-red-700 hover:from-red-700 hover:to-red-800 text-white focus-visible:ring-red-400"
-                  : "bg-gradient-to-br from-rose-500 to-rose-600 hover:from-rose-600 hover:to-rose-700 text-white focus-visible:ring-rose-400"
+              ${confirmDelete
+                ? "bg-gradient-to-br from-red-600 to-red-700 hover:from-red-700 hover:to-red-800 text-white focus-visible:ring-red-400"
+                : "bg-gradient-to-br from-rose-500 to-rose-600 hover:from-rose-600 hover:to-rose-700 text-white focus-visible:ring-rose-400"
               }`}
             aria-label={confirmDelete ? "Confirm delete" : "Delete word"}
           >

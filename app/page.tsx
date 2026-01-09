@@ -115,7 +115,7 @@ export default function Application() {
 
   return (
       <main className="w-screen h-screen fixed inset-0 m-0 p-0 bg-gradient-to-br from-slate-50 to-slate-100">
-        <TTSQueue queue={queue} drawHandler={handleDrawToggle} drawMode={inDrawMode} />
+        <TTSQueue queue={queue} drawHandler={handleDrawToggle} drawMode={inDrawMode} onAddWord={(word) => smanager.current?.addTypedWord(word)} />
         <WordSelector
             rows={gridRows}
             cols={gridCols}
