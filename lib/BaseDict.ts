@@ -3,14 +3,14 @@ import {database, type WordData} from "@/lib/Database";
 
 export function buildEmptyCategory() {
   const category: Record<number, Word> = {};
-  for (let i = 0; i < 40; i++) {
+  for (let i = 0; i <= 99; i++) {
     category[i] = new Word({empty: true});
   }
   return category;
 }
 
 const DEFAULT_DICT: Record<number, Record<number, Word>> = {
-  40: {
+  99: {
     /* Categories at top */
     0: new Word({ text: "people", emoji: "🧑‍🤝‍🧑", isCategory: true }),
     1: new Word({ text: "actions", emoji: "🏃", isCategory: true }),
@@ -105,9 +105,9 @@ const DEFAULT_DICT: Record<number, Record<number, Word>> = {
 };
 
 // Fill in empty slots for default dict
-for (let i = 0; i <= 40; i++) {
+for (let i = 0; i <= 99; i++) {
   if (i in DEFAULT_DICT) {
-    for (let j = 0; j < 40; j++) {
+    for (let j = 0; j < 99; j++) {
       if (!(j in DEFAULT_DICT[i])) {
         DEFAULT_DICT[i][j] = new Word({empty: true});
       }
@@ -142,8 +142,8 @@ export async function saveDictToDatabase(dict: Record<number, Record<number, Wor
   try {
     const wordsToSave: WordData[] = [];
 
-    for (let category = 0; category <= 40; category++) {
-      for (let position = 0; position < 40; position++) {
+    for (let category = 0; category <= 99; category++) {
+      for (let position = 0; position < 99; position++) {
         if (dict[category] && dict[category][position]) {
           const word = dict[category][position];
           wordsToSave.push({
@@ -183,7 +183,7 @@ export async function loadDictFromDatabase(): Promise<Record<number, Record<numb
     const loadedDict: Record<number, Record<number, Word>> = {};
 
     // Initialize all categories with empty words
-    for (let i = 0; i <= 40; i++) {
+    for (let i = 0; i <= 99; i++) {
       loadedDict[i] = buildEmptyCategory();
     }
 

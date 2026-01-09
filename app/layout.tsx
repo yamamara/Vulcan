@@ -7,11 +7,10 @@ const _geist = Geist({ subsets: ["latin"] });
 const _geistMono = Geist_Mono({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: 'v0 App',
-  description: 'Created with v0',
-  generator: 'v0.app',
+  title: 'Vulcan Voice',
+  description: 'Alternative & Augmented Communication (AAC) app to give a voice to people who don\'t have one.',
   icons: {
-    icon: [
+    /*icon: [
       {
         url: '/icon-light-32x32.png',
         media: '(prefers-color-scheme: light)',
@@ -25,7 +24,7 @@ export const metadata: Metadata = {
         type: 'image/svg+xml',
       },
     ],
-    apple: '/apple-icon.png',
+    apple: '/apple-icon.png',*/
   },
 }
 

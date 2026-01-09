@@ -23,14 +23,16 @@ export default class SentenceManager {
   private wordOptions: Word[] = []
   private inEditMode = false
   private usingEditTool = true
-  private highlightedWord = 40
+  private highlightedWord = 99
   private editMenuVisible = false
   private transferMenuVisible = false
 
   private inDrawMode = false
 
+  private categoryCreationAllowed = false
+
   private wordDict: Record<number, Record<number, Word>> = {}
-  private selectedCategory = 40
+  private selectedCategory = 99
   private isReady = false
   private gridRows = 5
   private gridCols = 4
@@ -78,14 +80,14 @@ export default class SentenceManager {
       // Wait for database to be ready
       this.wordDict = await databaseReady
       this.isReady = true
-      this.selectedCategory = 40
+      this.selectedCategory = 99
       this.updateWordOptions()
     } catch (error) {
       console.error("Error initializing database:", error)
       // Fallback to BASE_DICT
       this.wordDict = BASE_DICT
       this.isReady = true
-      this.selectedCategory = 40
+      this.selectedCategory = 99
       this.updateWordOptions()
     }
   }
@@ -107,7 +109,7 @@ export default class SentenceManager {
       newWordOptions.push(this.wordDict[this.selectedCategory][i])
     }
 
-    if (this.selectedCategory != 40) {
+    if (this.selectedCategory != 99) {
       newWordOptions[0] = new Word({ text: "Back", isCategory: true, emoji: "⬅️" })
     }
 
@@ -125,6 +127,10 @@ export default class SentenceManager {
     this.setQueue(this.queue)
   }
 
+  allowCategoryCreation() {
+    return this.categoryCreationAllowed && this.selectedCategory == 99;
+  }
+
   addTypedWord(text: string) {
     if (!text.trim()) return
 
@@ -135,6 +141,8 @@ export default class SentenceManager {
   }
 
   select(id: number) {
+    this.categoryCreationAllowed = false;
+    
     if (this.inEditMode) {
       if (this.usingEditTool) {
         this.highlightedWord = id
@@ -161,7 +169,7 @@ export default class SentenceManager {
     } else {
       if (!this.wordOptions[id].empty) {
         if (this.wordOptions[id].isCategory) {
-          if (id == 0) this.selectedCategory = this.selectedCategory == 40 ? 0 : 40
+          if (id == 0) this.selectedCategory = this.selectedCategory == 99 ? 0 : 99
           else this.selectedCategory = id
           this.updateWordOptions()
         } else {
@@ -246,6 +254,8 @@ export default class SentenceManager {
   }
 
   addNewCell() {
+    this.categoryCreationAllowed = true;
+        
     // Find first empty slot
     let firstEmpty = -1
     for (let i = 0; i < this.totalCells; i++) {
