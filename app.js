@@ -2,7 +2,9 @@
 const $ = id => document.getElementById(id), clone = o => JSON.parse(JSON.stringify(o));
 const tile = (text, emoji, color = 'neutral', target) => ({ text, emoji, color, ...(target ? { target } : {}) });
 const words = (entries) => entries.map(([text, emoji, color]) => tile(text, emoji, color));
-function starter() { const boards = { home: { name: 'Home', tiles: [tile('I', '🙋', 'pronoun'), tile('want', '✨', 'action'), tile('yes', '👍', 'social'), tile('no', '👎', 'social'), tile('help', '🆘', 'social'), tile('stop', '✋', 'social'), tile('more', '➕', 'action'), tile('all done', '✅', 'social'), tile('Food & drink', '🍎', 'folder', 'food'), tile('Fun things', '🎵', 'folder', 'fun'), tile('People', '👥', 'folder', 'people'), tile('Feelings', '🙂', 'folder', 'feelings'), tile('Places', '🏠', 'folder', 'places'), tile('Actions', '🏃', 'folder', 'actions'), tile('Questions', '❓', 'folder', 'questions'), tile('My needs', '💬', 'folder', 'needs'), ...words([['you', '👉', 'pronoun'], ['he', '👨', 'pronoun'], ['she', '👩', 'pronoun'], ['we', '🧑‍🤝‍🧑', 'pronoun'], ['they', '👥', 'pronoun'], ['it', '🔹', 'pronoun'], ['my', '🙋', 'pronoun'], ['this', '👇', 'pronoun'], ['that', '👉', 'pronoun'], ['not', '🚫', 'social'], ['like', '❤️', 'action'], ['need', '❗', 'action'], ['go', '➡️', 'action'], ['come', '👋', 'action'], ['get', '🤲', 'action'], ['give', '🎁', 'action'], ['do', '🛠️', 'action'], ['make', '🧰', 'action'], ['have', '🤲', 'action'], ['can', '💪', 'action'], ['is', '🟰', 'action'], ['are', '🟰', 'action'], ['was', '⏪', 'action'], ['will', '⏩', 'action'], ['eat', '🍽️', 'action'], ['drink', '🥤', 'action'], ['play', '🎮', 'action'], ['look', '👀', 'action'], ['listen', '👂', 'action'], ['say', '💬', 'action'], ['think', '💭', 'action'], ['know', '🧠', 'action'], ['feel', '💗', 'action'], ['good', '👍', 'descriptive'], ['bad', '👎', 'descriptive'], ['big', '🐘', 'descriptive'], ['small', '🐭', 'descriptive'], ['again', '🔁', 'action'], ['different', '🔀', 'descriptive'], ['and', '➕'], ['but', '↔️'], ['because', '💡'], ['please', '🙏', 'social'], ['thank you', '💙', 'social']])] }, food: { name: 'Food & drink', tiles: words([['water', '💧'], ['juice', '🧃'], ['milk', '🥛'], ['snack', '🍪'], ['apple', '🍎'], ['banana', '🍌'], ['crackers', '🧀'], ['pretzel', '🥨'], ['sandwich', '🥪'], ['pizza', '🍕'], ['breakfast', '🍳'], ['lunch', '🥗'], ['dinner', '🍽️'], ['fruit', '🍇'], ['vegetables', '🥕'], ['dessert', '🍨']]) }, fun: { name: 'Fun things', tiles: words([['music', '🎵'], ['movie', '🎬'], ['ball', '⚽'], ['puzzle', '🧩'], ['swing', '🛝'], ['drawing', '🎨'], ['game', '🎮'], ['book', '📚'], ['outside', '🌳'], ['dance', '💃'], ['walk', '🚶'], ['tablet', '📱'], ['YouTube', '▶️'], ['toy', '🧸'], ['rest', '🛋️'], ['friends', '👥']]) }, people: { name: 'People', tiles: words([['mom', '👩'], ['dad', '👨'], ['sister', '👧'], ['brother', '👦'], ['friend', '🧑‍🤝‍🧑'], ['teacher', '🧑‍🏫'], ['doctor', '🧑‍⚕️'], ['me', '🙋'], ['family', '👪'], ['someone', '🧍']]) }, feelings: { name: 'Feelings', tiles: words([['happy', '😊'], ['sad', '😢'], ['angry', '😠'], ['scared', '😨'], ['tired', '😴'], ['hurt', '🤕'], ['excited', '🤩'], ['calm', '😌'], ['worried', '😟'], ['confused', '😕'], ['bored', '😐'], ['overwhelmed', '😣']]) }, places: { name: 'Places', tiles: words([['home', '🏠'], ['school', '🏫'], ['park', '🌳'], ['store', '🏪'], ['bathroom', '🚻'], ['bedroom', '🛏️'], ['work', '💼'], ['hospital', '🏥'], ['outside', '🌤️'], ['car', '🚗']]) }, actions: { name: 'Actions', tiles: words([['eat', '🍽️'], ['drink', '🥤'], ['play', '🎮'], ['sleep', '😴'], ['look', '👀'], ['listen', '👂'], ['give', '🎁'], ['take', '✋'], ['read', '📖'], ['write', '✏️'], ['open', '🔓'], ['close', '🔒'], ['walk', '🚶'], ['wait', '⏳'], ['sit', '🪑'], ['stand', '🧍']]) }, questions: { name: 'Questions', tiles: words([['what', '❓'], ['where', '📍'], ['when', '⏰'], ['why', '🤔'], ['how', '❔'], ['which', '🔀'], ['who', '👤'], ['how much', '🔢']]) }, needs: { name: 'My needs', tiles: words([['I need help', '🆘'], ['I need a break', '⏸️'], ['I need the bathroom', '🚻'], ['I am thirsty', '💧'], ['I am hungry', '🍽️'], ['I am in pain', '🤕'], ['I feel sick', '🤒'], ['I want to go outside', '🌳'], ['Please stop', '✋'], ['Leave me alone', '↔️'], ['I do not understand', '❓'], ['Please wait', '⏳'], ['Too loud', '🔊'], ['I need my device', '📱'], ['I want to talk', '💬'], ['Something else', '✨']]) } }; return { version: 2, boards, settings: { mode: 'large', tapSpeech: true, voice: '', rate: 1, pin: null, largeCols: 4, denseCols: 10 } }; }
+function starter() { return { version: 2, boards: clone(referenceBoards), settings: { mode: 'large', tapSpeech: true, voice: '', rate: 1, pin: null, largeCols: 4, denseCols: 12 } }; }
+function rootId() { return data.settings.mode === 'dense' && data.boards['compact-home'] ? 'compact-home' : 'home'; }
+
 let data = starter(), db = null, boardId = 'home', history = [], page = 0, queue = [], editing = false, modalIntent = '', statusTimer, storeReady = false, writeChain = Promise.resolve(), returnFocus = null, moveIndex = null;
 const defaultSettings = starter().settings;
 function idb(name, version, upgrade) { return new Promise((resolve, reject) => { const r = version ? indexedDB.open(name, version) : indexedDB.open(name); r.onupgradeneeded = () => upgrade?.(r.result); r.onsuccess = () => resolve(r.result); r.onerror = () => reject(r.error); r.onblocked = () => reject(new Error('Storage is blocked by another tab')); }); }
@@ -36,13 +38,13 @@ function validate(raw) { if (!raw || raw.version !== 2 || !raw.boards || !raw.bo
     throw Error('Too many boards'); for (const [id, b] of entries) {
     if (!/^[a-zA-Z0-9_-]{1,80}$/.test(id) || !b || typeof b.name !== 'string' || !Array.isArray(b.tiles) || b.tiles.length > 1000)
         throw Error('Invalid board');
-    boards[id] = { name: b.name.slice(0, 200), tiles: b.tiles.map(t => { if (t === null)
+    boards[id] = { name: b.name.slice(0, 200), ...(Number.isInteger(b.cols) && b.cols>=2 && b.cols<=12 ? {cols:b.cols}:{}), ...(Number.isInteger(b.rows) && b.rows>=1 && b.rows<=7 ? {rows:b.rows}:{}), tiles: b.tiles.map(t => { if (t === null)
             return null; if (!t || typeof t.text !== 'string' || !t.text.trim() || t.text.length > 200)
-            throw Error('Invalid tile'); return { text: t.text, emoji: typeof t.emoji === 'string' ? t.emoji.slice(0, 32) : '', color: ['neutral', 'pronoun', 'action', 'social', 'question', 'descriptive', 'folder'].includes(t.color) ? t.color : 'neutral', ...(validImage(t.image) ? { image: t.image } : {}), ...(typeof t.target === 'string' ? { target: t.target } : {}), ...(typeof t.speech === 'string' ? { speech: t.speech.slice(0, 500) } : {}) }; }) };
+            throw Error('Invalid tile'); return { text: t.text, emoji: typeof t.emoji === 'string' ? t.emoji.slice(0, 32) : '', color: ['neutral', 'pronoun', 'action', 'social', 'question', 'descriptive', 'folder'].includes(t.color) ? t.color : 'neutral', ...(validImage(t.image) ? { image: t.image } : {}), ...(typeof t.target === 'string' ? { target: t.target } : {}), ...(['back','clear'].includes(t.command)?{command:t.command}:{}), ...(typeof t.prefix==='string'?{prefix:t.prefix.slice(0,200)}:{}), ...(typeof t.speech === 'string' ? { speech: t.speech.slice(0, 500) } : {}) }; }) };
 } for (const b of Object.values(boards))
     for (const t of b.tiles)
         if (t?.target && !Object.hasOwn(boards, t.target))
-            throw Error('A folder points to a missing board'); const s = raw.settings || {}; return { version: 2, boards, settings: { ...defaultSettings, mode: s.mode === 'dense' ? 'dense' : 'large', tapSpeech: s.tapSpeech !== false, voice: typeof s.voice === 'string' ? s.voice : '', rate: Math.min(1.5, Math.max(.5, Number(s.rate) || 1)), largeCols: [2, 3, 4, 5].includes(s.largeCols) ? s.largeCols : 4, denseCols: [6, 8, 10, 12].includes(s.denseCols) ? s.denseCols : 10, pin: s.pin && /^[a-f0-9]{32}$/.test(s.pin.salt) && /^[a-f0-9]{64}$/.test(s.pin.hash) ? { salt: s.pin.salt, hash: s.pin.hash } : null } }; }
+            throw Error('A folder points to a missing board'); const s = raw.settings || {}; return { version: 2, boards, settings: { ...defaultSettings, mode: s.mode === 'dense' ? 'dense' : 'large', tapSpeech: s.tapSpeech !== false, voice: typeof s.voice === 'string' ? s.voice : '', rate: Math.min(1.5, Math.max(.5, Number(s.rate) || 1)), largeCols: [2, 3, 4, 5].includes(s.largeCols) ? s.largeCols : 4, denseCols: [6, 8, 10, 12].includes(s.denseCols) ? s.denseCols : 12, pin: s.pin && /^[a-f0-9]{32}$/.test(s.pin.salt) && /^[a-f0-9]{64}$/.test(s.pin.hash) ? { salt: s.pin.salt, hash: s.pin.hash } : null } }; }
 async function legacy() { if (!indexedDB.databases)
     return null; const list = await indexedDB.databases(); if (!list.some(d => d.name === 'AAC_Database'))
     return null; const old = await idb('AAC_Database'); try {
@@ -74,9 +76,15 @@ async function init() { try {
             notify('Previous vocabulary could not be read. Import a backup in Settings.');
         }
     }
+    // Preserve existing boards. Add reference compact pages only if no compact root exists.
+    if (!data.boards['compact-home']) {
+        const ids=['compact-home','he','she','names','and'];
+        const map=Object.fromEntries(ids.map(id=>[id,id==='compact-home'?id:'ref-'+id]));
+        for(const id of ids){const b=clone(referenceBoards[id]);for(const t of b.tiles)if(t?.target&&map[t.target])t.target=map[t.target];data.boards[map[id]]=b;}
+    }
+    boardId=rootId();
     storeReady = true;
-    if (!saved)
-        await persist();
+    await persist();
 }
 catch (e) {
     notify('Local storage is unavailable. Export a backup after editing.');
@@ -89,9 +97,9 @@ function button(text, fn, cls = '') { const b = document.createElement('button')
 function el(tag, cls, text) { const n = document.createElement(tag); if (cls)
     n.className = cls; if (text !== undefined)
     n.textContent = text; return n; }
-function current() { return data.boards[boardId] || data.boards.home; }
-function cols() { return data.settings.mode === 'dense' ? data.settings.denseCols : data.settings.largeCols; }
-function size() { return cols() * (data.settings.mode === 'dense' ? 6 : 4); }
+function current() { return data.boards[boardId] || data.boards[rootId()] || data.boards.home; }
+function cols() { return current().cols || (data.settings.mode === 'dense' ? data.settings.denseCols : data.settings.largeCols); }
+function size() { return cols() * (current().rows || (data.settings.mode === 'dense' ? 7 : 4)); }
 function pageCount() { return Math.max(1, Math.ceil(current().tiles.length / size())); }
 function symbol(t) { const s = el('span', 'symbol'); s.setAttribute('aria-hidden', 'true'); if (t.image) {
     const im = el('img');
@@ -100,9 +108,9 @@ function symbol(t) { const s = el('span', 'symbol'); s.setAttribute('aria-hidden
     s.append(im);
 }
 else
-    s.textContent = t.emoji || '•'; return s; }
+    s.textContent = t.emoji || ''; if(!t.image&&!t.emoji)s.hidden=true; return s; }
 function renderQueue() { const n = $('sentence'); n.replaceChildren(); if (!queue.length)
-    n.append(el('span', 'placeholder', 'Tap a word to start speaking'));
+    n.append(el('span', 'placeholder', ''));
 else
     for (const t of queue) {
         const chip = el('span', 'word-chip');
@@ -120,7 +128,7 @@ else
         chip.append(document.createTextNode(t.text));
         n.append(chip);
     } $('speak').disabled = $('backspace').disabled = $('clear').disabled = !queue.length; }
-function render() { const b = current(), grid = $('grid'), mode = data.settings.mode; page = Math.max(0, Math.min(page, pageCount() - 1)); $('largeMode').setAttribute('aria-pressed', String(mode === 'large')); $('denseMode').setAttribute('aria-pressed', String(mode === 'dense')); $('boardTitle').textContent = b.name; $('boardHint').textContent = moveIndex !== null ? 'TAP DESTINATION TO MOVE TILE' : editing ? 'TAP ANY TILE TO EDIT' : 'COMMUNICATION BOARD'; $('back').hidden = boardId === 'home'; $('editBadge').hidden = $('add').hidden = $('lock').hidden = !editing; $('edit').textContent = editing ? '🔓 Editing' : '🔒 Edit board'; grid.className = 'grid ' + mode; grid.style.gridTemplateColumns = `repeat(${cols()},minmax(0,1fr))`; grid.style.setProperty('--cols', cols()); grid.replaceChildren(); for (let i = page * size(); i < (page + 1) * size(); i++) {
+function render() { const b = current(), grid = $('grid'), mode = data.settings.mode; page = Math.max(0, Math.min(page, pageCount() - 1)); $('boardTitle').textContent = b.name; $('boardHint').textContent = moveIndex !== null ? 'TAP DESTINATION TO MOVE TILE' : editing ? 'TAP ANY TILE TO EDIT' : 'COMMUNICATION BOARD'; $('back').hidden = boardId === rootId(); $('editBadge').hidden = $('add').hidden = $('lock').hidden = !editing; $('edit').textContent = editing ? '🔓 Editing' : '🔒 Edit board'; grid.className = 'grid ' + mode; grid.style.gridTemplateColumns = `repeat(${cols()},minmax(0,1fr))`; grid.style.setProperty('--cols', cols()); grid.style.setProperty('--rows',size()/cols()); document.body.dataset.mode=mode; document.querySelector('.board-head').hidden=mode==='dense'&&boardId===rootId()&&!editing; grid.replaceChildren(); for (let i = page * size(); i < (page + 1) * size(); i++) {
     const t = b.tiles[i];
     if (i >= 1000 || (!t && !editing)) {
         const blank = el('div', 'tile empty');
@@ -138,28 +146,26 @@ function render() { const b = current(), grid = $('grid'), mode = data.settings.
         node.dataset.color = t.color;
         node.setAttribute('aria-label', (editing ? 'Edit ' : '') + t.text + (t.target ? ', folder' : ''));
         node.append(symbol(t), el('span', 'label', t.text));
-        if (t.target)
-            node.append(el('span', 'folder-mark', '▸'));
+        if (t.target) node.classList.add('folder');
         if (editing)
             node.append(el('span', 'edit-mark', moveIndex === i ? '↔' : '✎'));
     }
     grid.append(node);
-} $('pageLabel').textContent = `Page ${page + 1} of ${pageCount()}`; $('prev').disabled = page === 0; $('next').disabled = page + 1 >= pageCount(); renderQueue(); }
+} $('pageLabel').textContent = `Page ${page + 1} of ${pageCount()}`; $('prev').disabled = page === 0; $('next').disabled = page + 1 >= pageCount(); document.querySelector('.pager').hidden=pageCount()===1&&!editing; renderQueue(); }
 function activate(t) { if (!t)
-    return; if (t.target) {
+    return; if(t.command==='back'){$('back').click();return;} if(t.command==='clear'){$('clear').click();return;} if (t.target) {
     if (!data.boards[t.target])
         return;
     if (history.length >= 50) {
         notify('Too many nested folders. Return home.');
         return;
     }
-    history.push({ id: boardId, page });
+    if(t.prefix&&!editing)addWord({...t,text:t.prefix,speech:t.prefix}); history.push({ id: boardId, page });
     boardId = t.target;
     page = 0;
     render();
 }
-else
-    addWord(t); }
+else { addWord(t); if(['he','she','and','ref-he','ref-she','ref-and'].includes(boardId)&&!editing){$('back').click();} } }
 function addWord(t) { queue.push(clone(t)); renderQueue(); if (data.settings.tapSpeech)
     speak(t.speech || t.text); }
 function localVoices() { return 'speechSynthesis' in window ? speechSynthesis.getVoices().filter(v => v.localService) : []; }
@@ -251,7 +257,7 @@ catch (e) {
 finally {
     pending = false;
     save.disabled = false;
-} }; const advanced = el('details'); const advBody = el('div', 'stack'); advBody.append(field('Tile type', kind), field('Spoken text (optional, defaults to label)', speech), field('Tile color', color)); advanced.append(el('summary', '', 'More options (folder, spoken text, color)'), advBody); f.append(field('Word or label', text), field('Emoji (optional)', emoji), pick, field('Or use a photo', file), preview, button('Remove photo', () => { imageData = ''; file.value = ''; showPhoto(); }), advanced, err); const remove = button('Delete tile', async () => { if (!confirm('Remove this tile? Its folder contents, if any, will remain in the backup.'))
+} }; const prefix=input('text',old?.prefix||''); const advanced = el('details'); const advBody = el('div', 'stack'); advBody.append(field('Tile type', kind), field('Spoken text (optional, defaults to label)', speech), field('Tile color', color),field('Say when opening folder (optional)',prefix)); advanced.append(el('summary', '', 'More options (folder, spoken text, color)'), advBody); f.append(field('Word or label', text), field('Emoji (optional)', emoji), pick, field('Or use a photo', file), preview, button('Remove photo', () => { imageData = ''; file.value = ''; showPhoto(); }), advanced, err); const remove = button('Delete tile', async () => { if (!confirm('Remove this tile? Its folder contents, if any, will remain in the backup.'))
     return; b.tiles[i] = null; await persist(); close(); render(); }, 'danger'); const row = actions(...(old ? [remove] : []), button('Cancel', close), save); f.append(row); if (old)
     f.append(button('Move tile', () => { moveIndex = i; close(); render(); notify('Tap the destination tile or empty space. Occupied positions will swap.'); })); if (old?.target)
     f.append(button('Open folder to edit contents', () => { close(); activate(old); })); f.onsubmit = async (e) => { e.preventDefault(); if (pending || !editing)
@@ -261,10 +267,10 @@ finally {
 } save.disabled = true; let target; if (kind.value === 'folder') {
     target = old?.target || 'board-' + crypto.randomUUID();
     if (!data.boards[target])
-        data.boards[target] = { name: value, tiles: [] };
+        data.boards[target] = { name: value, cols: cols(), rows: size()/cols(), tiles: [] };
     else
         data.boards[target].name = value;
-} const t = { text: value, emoji: emoji.value.trim(), color: kind.value === 'folder' && color.value === 'neutral' ? 'folder' : color.value, ...(speech.value.trim() ? { speech: speech.value.trim() } : {}), ...(imageData ? { image: imageData } : {}), ...(target ? { target } : {}) }; while (b.tiles.length <= i)
+} const t = { text: value, emoji: emoji.value.trim(), color: kind.value === 'folder' && color.value === 'neutral' ? 'folder' : color.value, ...(speech.value.trim() ? { speech: speech.value.trim() } : {}), ...(imageData ? { image: imageData } : {}), ...(target ? { target } : {}), ...(target&&prefix.value.trim()?{prefix:prefix.value.trim()}:{}), ...(old?.command?{command:old.command}:{}) }; while (b.tiles.length <= i)
     b.tiles.push(null); b.tiles[i] = t; const ok = await persist(); page = Math.floor(i / size()); close(); render(); if (ok)
     notify('Tile saved.'); }; modal(old ? 'Edit tile' : 'Add tile', f); }
 async function resizePhoto(file) { const url = URL.createObjectURL(file); try {
@@ -298,7 +304,7 @@ function addTile() { if (moveIndex !== null) {
     notify('Board limit reached. Add a folder for more tiles.');
     return;
 } editTile(i); }
-function settings() { const f = form(), tap = input('checkbox'); tap.checked = data.settings.tapSpeech; const voice = select([['', 'Automatic local voice'], ...localVoices().map(v => [v.voiceURI, v.name + ' (' + v.lang + ')'])], data.settings.voice); const rate = select([['0.5', 'Slow (0.5×)'], ['0.75', 'Moderate (0.75×)'], ['1', 'Normal'], ['1.25', 'Fast (1.25×)'], ['1.5', 'Very fast (1.5×)']], data.settings.rate); const large = select([2, 3, 4, 5].map(v => [v, v + ' columns']), data.settings.largeCols), dense = select([6, 8, 10, 12].map(v => [v, v + ' columns']), data.settings.denseCols), check = field('Speak each tile immediately', tap); check.className = 'check-label'; f.append(check, field('Device voice (local only)', voice), field('Speaking speed', rate), field('Large board columns', large), field('Compact board columns', dense), el('p', 'help', 'Changing columns changes tile placement. Choose a stable layout with the communicator.'), actions(button('Test voice', () => speak('Hello, this is Vulcan Voice.')), submit('Save settings'))); const storage = el('div', 'stack section-line'); storage.append(el('strong', '', 'Vocabulary backup'), el('p', 'help', 'Words and photos stay on this device. Export a backup before clearing browser data or switching devices.'), button('Export backup', exportBackup)); const imp = input('file'); imp.accept = '.json,application/json'; imp.onchange = async () => { const file = imp.files?.[0]; if (!file)
+function settings() { const mode=select([['large','Large rectangles'],['dense','Compact squares']],data.settings.mode); const f = form(), tap = input('checkbox'); tap.checked = data.settings.tapSpeech; const voice = select([['', 'Automatic local voice'], ...localVoices().map(v => [v.voiceURI, v.name + ' (' + v.lang + ')'])], data.settings.voice); const rate = select([['0.5', 'Slow (0.5×)'], ['0.75', 'Moderate (0.75×)'], ['1', 'Normal'], ['1.25', 'Fast (1.25×)'], ['1.5', 'Very fast (1.5×)']], data.settings.rate); const large = select([2, 3, 4, 5].map(v => [v, v + ' columns']), data.settings.largeCols), dense = select([6, 8, 10, 12].map(v => [v, v + ' columns']), data.settings.denseCols), check = field('Speak each tile immediately', tap); check.className = 'check-label'; f.append(el('strong','','Appearance'),field('Board layout',mode),el('p','help','Each reference layout keeps its own word positions. Existing custom boards are retained.'),el('strong','','Speech and Language'),check, field('Device voice (local only)', voice), field('Speaking speed', rate), actions(button('Test voice', () => speak('Hello, this is Vulcan Voice.')), submit('Save settings'))); const storage = el('div', 'stack section-line'); storage.append(el('strong', '', 'Vocabulary backup'), el('p', 'help', 'Words and photos stay on this device. Export a backup before clearing browser data or switching devices.'), button('Export backup', exportBackup)); const imp = input('file'); imp.accept = '.json,application/json'; imp.onchange = async () => { const file = imp.files?.[0]; if (!file)
     return; try {
     if (file.size > 80000000)
         throw Error('Backup is too large.');
@@ -308,7 +314,7 @@ function settings() { const f = form(), tap = input('checkbox'); tap.checked = d
         return;
     restored.settings.pin = data.settings.pin;
     data = restored;
-    boardId = 'home';
+    boardId = rootId();
     history = [];
     page = 0;
     queue = [];
@@ -321,7 +327,7 @@ catch (e) {
 }
 finally {
     imp.value = '';
-} }; storage.append(field('Import backup (JSON)', imp), button('Change caregiver PIN', changePin), button('Done / lock board', lock)); f.append(storage); f.onsubmit = async (e) => { e.preventDefault(); const offset = page * size(); Object.assign(data.settings, { tapSpeech: tap.checked, voice: voice.value, rate: Number(rate.value), largeCols: Number(large.value), denseCols: Number(dense.value) }); page = Math.floor(offset / size()); await persist(); lock(); }; modal('Caregiver settings', f); }
+} }; storage.append(field('Import backup (JSON)', imp), button('Change caregiver PIN', changePin), button('Done / lock board', lock)); f.append(storage); f.onsubmit = async (e) => { e.preventDefault(); const changed=mode.value!==data.settings.mode; Object.assign(data.settings, {mode:mode.value,tapSpeech: tap.checked, voice: voice.value, rate: Number(rate.value)}); if(changed){boardId=rootId();history=[];page=0;} await persist(); lock(); }; modal('Caregiver settings', f); }
 function changePin() { const f = form(), p = input('password'), c = input('password'), err = el('p', 'error'); for (const n of [p, c]) {
     n.inputMode = 'numeric';
     n.required = true;
@@ -340,12 +346,8 @@ function drawing() { const box = el('div', 'stack'), canvas = el('canvas', 'draw
     ctx.lineTo(...point(e));
     ctx.stroke();
 } }; canvas.onpointerup = canvas.onpointercancel = () => drawing = false; box.append(canvas, actions(button('Pen', () => { eraser = false; ctx.globalCompositeOperation = 'source-over'; ctx.lineWidth = 7; }), button('Eraser', () => { eraser = true; ctx.globalCompositeOperation = 'destination-out'; ctx.lineWidth = 32; }), button('Clear', () => ctx.clearRect(0, 0, canvas.width, canvas.height)), button('Done', close))); modal('Draw a message', box); }
-function switchMode(mode) { if (mode === data.settings.mode)
-    return; moveIndex = null; const offset = page * size(); data.settings.mode = mode; page = Math.floor(offset / size()); persist(); render(); }
-$('largeMode').onclick = () => switchMode('large');
-$('denseMode').onclick = () => switchMode('dense');
-$('home').onclick = () => { moveIndex = null; boardId = 'home'; history = []; page = 0; render(); };
-$('back').onclick = () => { moveIndex = null; const prev = history.pop(); boardId = prev?.id || 'home'; page = prev?.page || 0; render(); };
+$('home').onclick = () => { moveIndex = null; boardId = rootId(); history = []; page = 0; render(); };
+$('back').onclick = () => { moveIndex = null; const prev = history.pop(); boardId = prev?.id || rootId(); page = prev?.page || 0; render(); };
 $('prev').onclick = () => { page--; render(); };
 $('next').onclick = () => { page++; render(); };
 $('speak').onclick = () => speak(queue.map(t => t.speech || t.text).join(' '));
@@ -361,6 +363,5 @@ $('drawing').onclick = drawing;
 render();
 document.querySelector('main').inert = true;
 document.querySelector('footer').inert = true;
-document.querySelector('header').inert = true;
-init().finally(() => { for (const tag of ['main', 'footer', 'header'])
+init().finally(() => { for (const tag of ['main', 'footer'])
     document.querySelector(tag).inert = false; });
